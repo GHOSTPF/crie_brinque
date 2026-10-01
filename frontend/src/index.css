@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-zinc-50 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Números alinhados em tabelas e valores monetários */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    @apply bg-brand-500/20;
+  }
+
+  :focus-visible {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-zinc-200/80 bg-white shadow-card dark:border-zinc-800 dark:bg-zinc-900;
+  }
+
+  .input-base {
+    @apply block w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm transition
+      placeholder:text-zinc-400 hover:border-zinc-300
+      focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15
+      disabled:cursor-not-allowed disabled:opacity-60
+      dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:hover:border-zinc-700
+      dark:focus:border-brand-400 dark:focus:ring-brand-400/20;
+  }
+
+  .input-error {
+    @apply border-red-400 hover:border-red-400 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500/70;
+  }
+
+  .focus-ring {
+    @apply focus-visible:ring-4 focus-visible:ring-brand-500/25 dark:focus-visible:ring-brand-400/25;
+  }
+}
