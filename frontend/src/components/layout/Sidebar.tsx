@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Boxes, LayoutDashboard, Layers3, Settings2, X } from 'lucide-react'
+import { Boxes, ClipboardList, Disc3, LayoutDashboard, Layers, Layers3, Package, Printer, Settings2, ToyBrick, X } from 'lucide-react'
 import type { ComponentType, SVGProps } from 'react'
 import { cn } from '@/lib/cn'
 
@@ -12,6 +12,12 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/projetos', label: 'Projetos', icon: Boxes },
+  { to: '/produtos', label: 'Produtos', icon: ToyBrick },
+  { to: '/pedidos', label: 'Pedidos', icon: ClipboardList },
+  { to: '/impressoes', label: 'Impressões e perdas', icon: Layers },
+  { to: '/impressoras', label: 'Impressoras', icon: Printer },
+  { to: '/estoque/brinquedos', label: 'Estoque de brinquedos', icon: Package },
+  { to: '/estoque/filamentos', label: 'Estoque de filamento', icon: Disc3 },
   { to: '/materiais', label: 'Materiais', icon: Layers3 },
   { to: '/configuracoes', label: 'Configurações', icon: Settings2 },
 ]

@@ -19,6 +19,8 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- Chave fixa só para os testes (criptografia do access code das impressoras). -->
+        <env name="APP_KEY" value="base64:dGVzdGluZy1rZXktcHJpbnRjb3N0M2QtMzJieXRlcyE="/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>

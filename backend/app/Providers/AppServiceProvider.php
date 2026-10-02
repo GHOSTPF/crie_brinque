@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Printers\Bambu\BambuReportClient;
+use App\Printers\Bambu\MqttBambuReportClient;
 use App\Services\SettingsService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -16,6 +18,9 @@ class AppServiceProvider extends ServiceProvider
         // Uma instância por requisição: os parâmetros de custo são lidos
         // do banco uma única vez e reaproveitados por todos os Resources.
         $this->app->scoped(SettingsService::class);
+
+        // MQTT real da Bambu; os testes trocam por um cliente falso.
+        $this->app->bind(BambuReportClient::class, MqttBambuReportClient::class);
     }
 
     public function boot(): void

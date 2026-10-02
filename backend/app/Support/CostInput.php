@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Product;
 use App\Models\Project;
 
 /**
@@ -31,6 +32,20 @@ final readonly class CostInput
             materialPricePerKg: $materialPrice !== null ? (float) $materialPrice : null,
             wholesaleProfitMargin: self::nullableFloat($project->wholesale_profit_margin),
             retailProfitMargin: self::nullableFloat($project->retail_profit_margin),
+        );
+    }
+
+    /**
+     * Produtos do catálogo usam sempre as margens globais para o preço sugerido.
+     */
+    public static function fromProduct(Product $product): self
+    {
+        $materialPrice = $product->material?->price_per_kg;
+
+        return new self(
+            weightGrams: (float) $product->weight_grams,
+            printTimeMinutes: (int) $product->print_time_minutes,
+            materialPricePerKg: $materialPrice !== null ? (float) $materialPrice : null,
         );
     }
 

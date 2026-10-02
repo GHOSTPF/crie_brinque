@@ -3,11 +3,17 @@ import { LoadingState } from '@/components/ui/States'
 import { useAuth } from '@/hooks/useAuth'
 import { AppLayout } from '@/layouts/AppLayout'
 import Dashboard from '@/pages/Dashboard'
+import FilamentStock from '@/pages/FilamentStock'
 import Login from '@/pages/Login'
 import Materials from '@/pages/Materials'
 import NotFound from '@/pages/NotFound'
+import Orders from '@/pages/Orders'
+import Printers from '@/pages/Printers'
+import PrintJobs from '@/pages/PrintJobs'
+import Products from '@/pages/Products'
 import Projects from '@/pages/Projects'
 import Settings from '@/pages/Settings'
+import ToyStock from '@/pages/ToyStock'
 
 /** Bloqueia rotas privadas e redireciona convidados para /login. */
 function ProtectedRoute() {
@@ -39,6 +45,12 @@ export function AppRoutes() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/projetos" element={<Projects />} />
+          <Route path="/produtos" element={<Products />} />
+          <Route path="/pedidos" element={<Orders />} />
+          <Route path="/impressoes" element={<PrintJobs />} />
+          <Route path="/impressoras" element={<Printers />} />
+          <Route path="/estoque/filamentos" element={<FilamentStock />} />
+          <Route path="/estoque/brinquedos" element={<ToyStock />} />
           <Route path="/materiais" element={<Materials />} />
           <Route path="/configuracoes" element={<Settings />} />
           <Route path="*" element={<NotFound />} />

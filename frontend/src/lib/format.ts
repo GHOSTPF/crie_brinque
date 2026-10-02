@@ -56,3 +56,24 @@ export function parseNumberInput(value: string): number | null {
   const parsed = Number(normalized)
   return Number.isFinite(parsed) ? parsed : null
 }
+
+/** Número → texto do formulário com vírgula decimal (null → ""). */
+export function numberToInput(value: number | null | undefined): string {
+  return value === null || value === undefined ? '' : String(value).replace('.', ',')
+}
+
+/** 280 × 40 × 60 mm (ignora medidas vazias). */
+export function formatDimensions(width: number | null, height: number | null, depth: number | null): string | null {
+  const parts = [width, height, depth].filter((value): value is number => value !== null)
+  if (parts.length === 0) return null
+  return parts.map((value) => decimalFormatter.format(value)).join(' × ') + ' mm'
+}
+
+const dateFormatter = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+
+/** "2026-10-20" ou ISO completo → 20/10/2026 (datas simples sem fuso). */
+export function formatDate(value: string | null): string {
+  if (!value) return ''
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T00:00:00') : new Date(value)
+  return Number.isNaN(date.getTime()) ? '' : dateFormatter.format(date)
+}

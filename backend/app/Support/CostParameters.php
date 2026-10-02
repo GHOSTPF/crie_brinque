@@ -43,6 +43,22 @@ final readonly class CostParameters
     }
 
     /**
+     * Consumo e valor da hora da impressora; campos nulos mantêm o global.
+     */
+    public function withPrinter(?float $powerWatts, ?float $hourlyRate): self
+    {
+        return new self(
+            hourlyRate: $hourlyRate ?? $this->hourlyRate,
+            filamentPriceKg: $this->filamentPriceKg,
+            electricityPriceKwh: $this->electricityPriceKwh,
+            printerPowerWatts: $powerWatts ?? $this->printerPowerWatts,
+            maintenanceRate: $this->maintenanceRate,
+            wholesaleProfitMargin: $this->wholesaleProfitMargin,
+            retailProfitMargin: $this->retailProfitMargin,
+        );
+    }
+
+    /**
      * @return array<string, float>
      */
     public function toArray(): array

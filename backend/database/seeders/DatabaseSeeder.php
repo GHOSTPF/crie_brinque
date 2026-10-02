@@ -13,6 +13,9 @@ class DatabaseSeeder extends Seeder
             SettingSeeder::class,
             MaterialSeeder::class,
             ProjectSeeder::class,
+            ProductSeeder::class,
+            FilamentSeeder::class,
+            PrinterSeeder::class,
         ]);
     }
 }
